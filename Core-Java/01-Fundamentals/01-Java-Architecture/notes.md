@@ -110,8 +110,8 @@ int marks;   // declaration
 marks = 90;  // initialization
 2.2 Java data-type categories
 Java data types are commonly divided into:
-1. Primitive types
-2. Reference types (often called non-primitive types in introductory material)
+01. Primitive types
+02. Reference types (often called non-primitive types in introductory material)
 A. Eight primitive data types
 Type	Width	General use	Example
 byte	8 bits	Small integers	byte x = 10;

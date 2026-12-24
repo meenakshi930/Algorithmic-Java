@@ -31,6 +31,7 @@ Common terminology in Python and C|	Common terminology in Java
 
 ## Why do we need methods?
 suppose i want to check whether three different numbers are even.
+
 **without methods**
 ```
 public class Main {
@@ -131,3 +132,315 @@ Controls where the method can be accessed.
 
     }
 Java provides `public`, `private`, `protected` and package access (when no access modifier is specified).
+
+### Non-access modifier
+Controls additional characteristics of the method.
+
+    static void display() {
+
+    }
+Examples include `static`, `final`, `abstract` and `synchronized`.
+
+### Return type
+Specifies the kind of result produced by the method.
+
+    int calculate(){
+        return 100;
+    }
+- If no value is returned, use `void`.
+
+### Method name
+Identifies the method.
+
+    calculateSalary()
+    findMaximum()
+    isPrime()
+- Java convention is to use meaningful `camelCase` names.
+
+### Parameter list
+- Specifies the inputs accepted by the method.
+
+        static int add(int a, int b)
+
+- The parameter list can also be empty.
+
+        static void greet()
+### Method body
+Contains the implementation.
+
+    {
+        int result = a + b;
+        return result;
+    }
+### Method declaration vs implementation
+
+    static int add(int a, int b) {
+        return a + b;
+    }
+
+
+The **declaration** describes the  `method's characteristics`, while the body **implements** its `behavior`.
+
+Some methods, such as abstract methods, are declared without an implementation body.
+
+## Method calling and execution flow
+Defining a method does not automatically execute its body.
+    public class Methods {
+
+    static void greet() {
+        System.out.println("Inside greet method");
+    }
+
+    public static void main(String[] args) {
+        System.out.println("Before method call");
+
+        greet();
+
+        System.out.println("After method call");
+        }
+    }
+    output:
+    Before method call
+    Inside greet method
+    After method call
+
+```mermaid
+flowchart LR
+    subgraph MAIN["main()"]
+        direction TB
+        A["Start execution"] --> B["Print Before"]
+        B --> C["greet()"]
+        C ~~~ D["Print After"]
+        D --> E["End execution"]
+    end
+
+    subgraph GREET["greet()"]
+        direction TB
+        F["Print message"] --> G["Return"]
+    end
+
+    C -->|Call| F
+    G -->|Return| D
+
+    classDef step fill:#161b22,stroke:#30363d,color:#ffffff
+    classDef method fill:#071a10,stroke:#238636,color:#ffffff
+
+    class A,B,C,D,E step
+    class F,G method
+
+    style MAIN fill:#0d1117,stroke:#8b949e,stroke-width:2px,color:#ffffff
+    style GREET fill:#06120b,stroke:#238636,stroke-width:2px,color:#ffffff
+
+    linkStyle 5 stroke:#3b82f6,stroke-width:2px,color:#3b82f6
+    linkStyle 6 stroke:#22c55e,stroke-width:2px,color:#22c55e
+```
+### Can a method be called before its declaration?
+Yes.
+
+    public class Main {
+
+    public static void main(String[] args) {
+        greet();
+    }
+
+    static void greet() {
+        System.out.println("Hello");
+     }
+    }
+## Parameters and arguments
+
+Consider the following method:
+
+    static int add(int a, int b) {
+        return a + b;
+    }
+
+
+Calling it:
+
+    int result = add(10, 20);
+
+Here, `a` and `b` are parameters, while `10` and `20` are arguments.
+
+Parameters	|Arguments|
+|--|--
+Declared in a method|	Supplied during invocation
+Receive values|	Provide values
+Have declared types	|Can be literals, variables or expressions
+Formal parameters	|Actual arguments
+
+#### different ways to pass arguments
+
+    add(10, 20);       // Literals
+
+    int x = 10;
+    int y = 20;
+
+    add(x, y);         // Variables
+
+    add(x + 5, y * 2); // Expressions
+
+**Rules to remember**
+
+For ordinary fixed-arity methods, the number and order of arguments must match the parameters, and their types must be compatible under Java's invocation conversion rules.
+
+        static void display(int age, String name) {
+            System.out.println(name + " " + age);
+    }
+
+
+    display(20, "Java"); // Valid
+
+    display("Java", 20); // Compilation error
+
+## Return types and return statements
+The return statement transfers control back to the caller and, when applicable, provides a result.
+**Returning a primitive value**
+
+    static int square(int n) {
+        return n * n;
+    }
+**Returning a boolean**
+
+    static boolean isPositive(int n) {
+        return n > 0;
+    }
+
+**Returning a reference**
+
+    static String getMessage() {
+        return "Welcome to Java";
+    }
+**Returning an array**
+
+    static int[] getNumbers() {
+        return new int[]{10, 20, 30};
+    }
+**The void return type**
+
+    static void greet() {
+        System.out.println("Hello");
+    }
+
+
+A  `void` method does not produce a return value.
+
+It can still use an empty return statement to exit early.
+
+    static void checkAge(int age) {
+
+        if (age < 0) {
+            System.out.println("Invalid age");
+            return;
+        }
+
+        System.out.println("Valid age");
+    }
+
+**Multiple return statements**
+
+A method can contain multiple return statements.
+
+    static String checkNumber(int n) {
+
+        if (n > 0) {
+            return "Positive";
+        }
+
+        if (n < 0) {
+            return "Negative";
+        }
+
+        return "Zero";
+    }
+Only the return statement reached during that invocation is executed.
+
+**Missing return statement**
+
+Incorrect:
+    static int check(int n) {
+        if (n > 0) {
+            return n;
+        }
+    }
+
+
+The compiler reports an error because execution could reach the end without returning an integer.
+
+Correct:
+
+    static int check(int n) {
+        if (n > 0) {
+            return n;
+        }
+
+        return 0;
+    }
+
+#### Return vs print
+    static void printSum(int a, int b) {
+        System.out.println(a + b);
+    }
+
+
+    static int calculateSum(int a, int b) {
+        return a + b;
+    }
+
+
+return	|System.out.println()
+|--|--
+Provides a result to the caller	|Displays information
+Exits the method|	Normally continues execution
+Result can be reused|	Printed result is not returned
+Important for DSA|	Useful for output and debugging
+
+### Four types of methods
+Methods can be grouped according to whether they receive parameters and return values.
+![alt text](image-1.png)
+
+**Type 1 — No parameters and no return value**
+
+    static void greet() {
+        System.out.println("Welcome");
+    }
+
+
+`Invocation:`
+
+    greet();
+
+
+**Type 2 — Parameters but no return value**
+
+    static void printSquare(int n) {
+        System.out.println(n * n);
+    }
+
+
+`Invocation:`
+
+    printSquare(5);
+
+
+**Type 3 — No parameters but a return value**
+    static int getNumber() {
+        return 100;
+    }
+
+
+`Invocation:`
+
+    int n = getNumber();
+
+
+**Type 4 — Parameters and return value**
+
+    static int multiply(int a, int b) {
+        return a * b;
+    }
+
+
+`Invocation:`
+
+    int result = multiply(5, 4);

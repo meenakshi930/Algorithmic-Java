@@ -1,4 +1,5 @@
 
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class MethodsDemo_Arguments {
@@ -17,15 +18,17 @@ public class MethodsDemo_Arguments {
 
         int a = 10;
         int b = 16;
-
         System.out.println("Before swap: " + a + " " + b);
-
         swap(a, b);
-
         System.out.println("After swap: " + a + " " + b);
 
         String s1="iron man";
         greet1(s1);
+
+        int[] arr= {1,2,4,6,7};
+        changeArray(arr);
+        System.out.println(Arrays.toString(arr));// toString() : built-in method
+
 
         sc.close();
     }
@@ -49,5 +52,12 @@ public class MethodsDemo_Arguments {
     }
     static void greet1(String s){
         System.out.println(s);
+
     }
+    static void changeArray(int[] num){
+        num[0]=99;
+    }
+// now nums and original arr will change .because we are modifying it
+ //if we make a change to the object via this ref variable,
+// same object will be changed.
 }

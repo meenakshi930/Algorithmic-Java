@@ -275,9 +275,7 @@ static int add(int a, int b) {
 ### General Syntax
 
 ```java
-accessModifier nonAccessModifier returnType methodName(
-    parameterList
-) {
+accessModifier nonAccessModifier returnType methodName(parameterList) {
     // Method body
 }
 ```
